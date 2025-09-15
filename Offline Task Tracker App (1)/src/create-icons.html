@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator</title>
+</head>
+<body>
+    <h2>Task Tracker App Icons</h2>
+    <p>Right-click on each canvas below and "Save image as" to create your app icons:</p>
+    
+    <h3>192x192 Icon</h3>
+    <canvas id="icon192" width="192" height="192" style="border: 1px solid #ccc;"></canvas>
+    
+    <h3>512x512 Icon</h3>
+    <canvas id="icon512" width="512" height="512" style="border: 1px solid #ccc;"></canvas>
+
+    <script>
+        function createIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = '#2563eb';
+            ctx.fillRect(0, 0, size, size);
+            
+            // White circle
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size/3, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Checkmark
+            ctx.strokeStyle = '#2563eb';
+            ctx.lineWidth = size/20;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(size/3, size/2);
+            ctx.lineTo(size/2.2, size/1.7);
+            ctx.lineTo(size/1.5, size/2.5);
+            ctx.stroke();
+        }
+        
+        createIcon('icon192', 192);
+        createIcon('icon512', 512);
+    </script>
+</body>
+</html>
